@@ -1,25 +1,65 @@
 {
   "expo": {
-    "name": "app",
-    "slug": "app",
+    "name": "Gangs of MM",
+    "slug": "gangs-of-mm",
+    "owner": "ajith_tv",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0A0A0C",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ajithtv.gangsofmm",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Used to detect when you arrive at the spot so the gang gets notified.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Used to auto-mark you 'at the spot' even when the app is in the background."
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#0A0A0C",
+        "foregroundImage": "./assets/adaptive-icon.png"
       },
-      "predictiveBackGestureEnabled": false
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION"
+      ],
+      "predictiveBackGestureEnabled": false,
+      "package": "com.ajithtv.gangsofmm",
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true,
+          "locationAlwaysAndWhenInUsePermission": "Used to auto check-in when you arrive at the spot so the gang gets notified."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#C8102E"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "3f3a4598-5f40-480d-94b6-658654484be0"
+      }
     }
   }
 }
